@@ -1,7 +1,11 @@
 const DEEPSEEK_API = 'https://api.deepseek.com/v1/chat/completions';
 const NVIDIA_API = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const ALLOWED_DEEPSEEK_MODELS = new Set(['deepseek-v4-flash', 'deepseek-v4-pro']);
-const ALLOWED_NVIDIA_MODELS = new Set(['deepseek-ai/deepseek-v4.1-flash']);
+const ALLOWED_NVIDIA_MODELS = new Set([
+  'deepseek-ai/deepseek-v4.1-flash',
+  'z-ai/glm-5.3-flash',
+  'mistralai/mistral-large-4-1t-a52b'
+]);
 const DEFAULT_ORIGINS = [
   'https://vutaso.com',
   'https://www.vutaso.com',

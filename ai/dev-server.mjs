@@ -14,7 +14,11 @@ const ROOT = __dirname;
 const PORT = Number(process.env.PORT || 5500);
 const HOST = process.env.HOST || '127.0.0.1';
 const NVIDIA_API = 'https://integrate.api.nvidia.com/v1/chat/completions';
-const ALLOWED_MODELS = new Set(['deepseek-ai/deepseek-v4.1-flash']);
+const ALLOWED_MODELS = new Set([
+  'deepseek-ai/deepseek-v4.1-flash',
+  'z-ai/glm-5.3-flash',
+  'mistralai/mistral-large-4-1t-a52b'
+]);
 
 const MIME = {
   '.html': 'text/html; charset=utf-8',

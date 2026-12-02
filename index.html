@@ -11,7 +11,7 @@
     content="sổ thu chi, quản lý chi tiêu, app quản lý chi tiêu, app chi tiêu, ghi chép thu chi, theo dõi chi tiêu, quản lý tài chính cá nhân, app tài chính, sổ chi tiêu, ứng dụng quản lý chi tiêu, MoneyBay, moneybay, app sổ nợ, quản lý ngân sách, app ghi chép chi tiêu, phần mềm quản lý chi tiêu, vutaso, qrbay, quét mã QR, quét mã vạch, ứng dụng iOS, app miễn phí, expense tracker, money management">
   <meta name="author" content="VUTASO">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#ffffff">
+  <meta name="theme-color" content="#eef3fb">
   <link rel="canonical" href="https://vutaso.com/">
   <link rel="icon" href="assets/favicon.ico" type="image/x-icon">
   <!-- Open Graph -->
@@ -197,14 +197,1668 @@
   <script>document.documentElement.classList.add('js');</script>
   <link rel="stylesheet" href="assets/bay/bay-landing.css">
   <link rel="stylesheet" href="assets/bay/bay-home.css">
+  <style>
+    /* ==========================================================
+       VUTASO HOME V2 — APPLE iOS 26 LIQUID GLASS UI
+       ========================================================== */
+    :root {
+      --orange: #FF6B00;
+      --orange-dark: #E05A00;
+      --orange-soft: rgba(255, 107, 0, .12);
+      --violet: #7B61FF;
+      --cyan: #38BDF8;
+
+      /* Liquid Glass tokens (GPU-optimized) */
+      --glass-bg: linear-gradient(145deg, rgba(255, 255, 255, .80) 0%, rgba(255, 255, 255, .58) 100%);
+      --glass-bg-strong: linear-gradient(145deg, rgba(255, 255, 255, .90) 0%, rgba(255, 255, 255, .70) 100%);
+      --glass-bg-hover: linear-gradient(145deg, rgba(255, 255, 255, .92) 0%, rgba(255, 255, 255, .74) 100%);
+      --glass-border: rgba(255, 255, 255, .86);
+      --glass-border-outer: rgba(15, 23, 42, .08);
+      --glass-blur: blur(14px) saturate(165%);
+      --glass-blur-heavy: blur(16px) saturate(175%);
+      --glass-shadow:
+        0 14px 32px -18px rgba(15, 23, 42, .16),
+        0 2px 8px -2px rgba(15, 23, 42, .05),
+        inset 0 1.5px 0 rgba(255, 255, 255, .96),
+        inset 0 -1px 0 rgba(255, 255, 255, .42);
+      --glass-shadow-hover:
+        0 22px 44px -18px rgba(15, 23, 42, .22),
+        0 4px 12px -4px rgba(43, 127, 255, .14),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(255, 255, 255, .52);
+      --glass-dark-bg: rgba(15, 23, 42, .72);
+      --glass-dark-border: rgba(255, 255, 255, .24);
+      --glass-dark-shadow:
+        0 26px 54px -24px rgba(11, 18, 32, .52),
+        inset 0 1.5px 0 rgba(255, 255, 255, .32),
+        inset 0 -1px 0 rgba(255, 255, 255, .08);
+
+      --spring: cubic-bezier(.34, 1.56, .64, 1);
+      --nav-h: 76px;
+    }
+
+    /* ---------- AMBIENT iOS 26 WALLPAPER CANVAS (ZERO BLUR FILTER) ---------- */
+    html {
+      background: #EAF0FA;
+    }
+
+    body {
+      background: transparent;
+      color: var(--ink);
+      position: relative;
+    }
+
+    .lg-ambient {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      background:
+        radial-gradient(52% 44% at 8% 8%, rgba(56, 189, 248, .28), transparent 64%),
+        radial-gradient(48% 42% at 90% 10%, rgba(255, 122, 26, .22), transparent 62%),
+        radial-gradient(54% 48% at 52% 38%, rgba(123, 97, 255, .16), transparent 66%),
+        radial-gradient(48% 46% at 14% 72%, rgba(43, 127, 255, .18), transparent 64%),
+        radial-gradient(48% 42% at 86% 80%, rgba(251, 113, 133, .16), transparent 62%),
+        linear-gradient(180deg, #EEF4FC 0%, #E9EFF9 45%, #F2EEF9 78%, #ECF2FA 100%);
+    }
+
+    /* Skip off-screen layout/paint for silky scrolling */
+    #products,
+    #tools,
+    #stats,
+    #why,
+    #faq,
+    #download,
+    footer {
+      content-visibility: auto;
+      contain-intrinsic-size: auto 540px;
+    }
+
+    /* Seamless sections over ambient wallpaper */
+    .section--soft {
+      background: transparent;
+      border-top: 0;
+      border-bottom: 0;
+    }
+
+    /* Eyebrow pill in Liquid Glass */
+    .eyebrow {
+      padding: 6px 14px 6px 12px;
+      border-radius: 999px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 6px 16px -10px rgba(15, 23, 42, .16), inset 0 1px 0 rgba(255, 255, 255, .95);
+    }
+
+    /* ---------- PURE-CSS SPECULAR SHEEN (COMPOSITOR ONLY) ---------- */
+    .prod-card::after,
+    .tool-card::after,
+    .widget::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: inherit;
+      pointer-events: none;
+      background: linear-gradient(
+        130deg,
+        rgba(255, 255, 255, .62) 0%,
+        rgba(255, 255, 255, .12) 34%,
+        transparent 58%,
+        rgba(255, 255, 255, .24) 100%
+      );
+      opacity: .55;
+      transition: opacity .28s var(--ease);
+      z-index: 0;
+    }
+
+    .prod-card:hover::after,
+    .tool-card:hover::after,
+    .widget:hover::after {
+      opacity: 1;
+    }
+
+    /* ---------- FLOATING LIQUID GLASS NAV (iOS 26 CAPSULE) ---------- */
+    .nav {
+      height: auto;
+      padding: 14px 0;
+      background: transparent !important;
+      border-bottom: 0 !important;
+      -webkit-backdrop-filter: none !important;
+      backdrop-filter: none !important;
+      pointer-events: none;
+    }
+
+    .nav-inner {
+      pointer-events: auto;
+      height: 58px;
+      padding: 0 10px 0 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .56);
+      -webkit-backdrop-filter: var(--glass-blur-heavy);
+      backdrop-filter: var(--glass-blur-heavy);
+      border: 1px solid rgba(255, 255, 255, .82);
+      box-shadow:
+        0 14px 36px -16px rgba(15, 23, 42, .18),
+        0 2px 6px rgba(15, 23, 42, .04),
+        inset 0 1.5px 0 rgba(255, 255, 255, .98),
+        inset 0 -1px 0 rgba(255, 255, 255, .35);
+      transition: background var(--trans), box-shadow var(--trans), transform var(--trans);
+    }
+
+    .nav.scrolled .nav-inner {
+      background: rgba(255, 255, 255, .72);
+      box-shadow:
+        0 18px 44px -16px rgba(15, 23, 42, .22),
+        0 2px 8px rgba(15, 23, 42, .06),
+        inset 0 1.5px 0 rgba(255, 255, 255, 1),
+        inset 0 -1px 0 rgba(255, 255, 255, .45);
+    }
+
+    /* Brand mark in nav & footer */
+    .brand {
+      gap: 9px;
+      letter-spacing: -.03em;
+    }
+
+    .brand-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, rgba(15, 23, 42, .92), rgba(30, 41, 59, .82));
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      font-size: .82rem;
+      font-weight: 800;
+      letter-spacing: -.04em;
+      border: 1px solid rgba(255, 255, 255, .32);
+      box-shadow:
+        0 8px 18px -6px rgba(11, 18, 32, .45),
+        inset 0 1px 0 rgba(255, 255, 255, .38);
+    }
+
+    .links {
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .34);
+      border: 1px solid rgba(255, 255, 255, .55);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .75);
+    }
+
+    .links a,
+    .nav-dd > button {
+      font-size: .88rem;
+      font-weight: 600;
+      color: rgba(11, 18, 32, .72);
+      padding: 7px 14px;
+      border-radius: 999px;
+      transition: color var(--trans), background var(--trans), box-shadow var(--trans);
+    }
+
+    .links a:hover,
+    .nav-dd > button:hover,
+    .nav-dd.open > button {
+      color: var(--ink);
+      background: rgba(255, 255, 255, .78);
+      box-shadow: 0 4px 12px -6px rgba(15, 23, 42, .18), inset 0 1px 0 rgba(255, 255, 255, .95);
+    }
+
+    /* Liquid Glass Dropdown */
+    .nav-dd-menu {
+      top: calc(100% + 16px);
+      min-width: 224px;
+      padding: 8px;
+      border-radius: 22px;
+      background: rgba(255, 255, 255, .76);
+      -webkit-backdrop-filter: var(--glass-blur-heavy);
+      backdrop-filter: var(--glass-blur-heavy);
+      border: 1px solid rgba(255, 255, 255, .86);
+      box-shadow:
+        0 24px 52px -18px rgba(15, 23, 42, .24),
+        inset 0 1.5px 0 rgba(255, 255, 255, .96);
+    }
+
+    .nav-dd-menu a {
+      border-radius: 13px;
+      font-weight: 600;
+      transition: background var(--trans), color var(--trans), transform var(--trans);
+    }
+
+    .nav-dd-menu a:hover {
+      background: rgba(43, 127, 255, .12);
+      color: var(--brand-dark);
+      transform: translateX(2px);
+    }
+
+    /* Liquid Glass Segmented Control (VI / EN) */
+    .lang-toggle {
+      background: rgba(255, 255, 255, .42);
+      border: 1px solid rgba(255, 255, 255, .74);
+      box-shadow: inset 0 1px 2px rgba(15, 23, 42, .06);
+      padding: 3px;
+    }
+
+    .lang-btn {
+      transition: background var(--trans), color var(--trans), box-shadow var(--trans);
+    }
+
+    .lang-btn.active {
+      background: rgba(255, 255, 255, .92);
+      color: var(--ink);
+      box-shadow: 0 4px 12px -4px rgba(15, 23, 42, .2), inset 0 1px 0 #fff;
+    }
+
+    .burger {
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .62);
+      border: 1px solid rgba(255, 255, 255, .82);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .95);
+    }
+
+    /* Liquid Glass Mobile Menu */
+    .mmenu {
+      background: rgba(240, 245, 253, .88);
+      -webkit-backdrop-filter: blur(18px) saturate(170%);
+      backdrop-filter: blur(18px) saturate(170%);
+    }
+
+    .mmenu a {
+      border-bottom-color: rgba(15, 23, 42, .08);
+    }
+
+    /* ---------- LIQUID GLASS BUTTONS ---------- */
+    .btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform .26s var(--spring), background .22s var(--ease), border-color .22s var(--ease), box-shadow .22s var(--ease);
+    }
+
+    .btn:active {
+      transform: scale(.97) !important;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #3B8BFF 0%, #1E64D8 100%);
+      border: 1px solid rgba(255, 255, 255, .42);
+      color: #fff;
+      box-shadow:
+        0 12px 24px -10px rgba(43, 127, 255, .68),
+        inset 0 1.5px 1px rgba(255, 255, 255, .52),
+        inset 0 -1px 1px rgba(15, 23, 42, .18);
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(135deg, #4C95FF 0%, #1A5FCC 100%);
+      transform: translateY(-2px);
+      box-shadow:
+        0 16px 30px -10px rgba(43, 127, 255, .78),
+        inset 0 1.5px 1px rgba(255, 255, 255, .65);
+    }
+
+    .btn-orange {
+      background: linear-gradient(135deg, #FF8124 0%, #E65C00 100%);
+      border: 1px solid rgba(255, 255, 255, .42);
+      color: #fff;
+      box-shadow:
+        0 12px 24px -10px rgba(255, 107, 0, .66),
+        inset 0 1.5px 1px rgba(255, 255, 255, .52),
+        inset 0 -1px 1px rgba(120, 40, 0, .2);
+    }
+
+    .btn-orange:hover {
+      background: linear-gradient(135deg, #FF8E3A 0%, #DF5500 100%);
+      transform: translateY(-2px);
+      box-shadow:
+        0 16px 30px -10px rgba(255, 107, 0, .78),
+        inset 0 1.5px 1px rgba(255, 255, 255, .65);
+    }
+
+    .btn-ghost {
+      background: linear-gradient(145deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .58));
+      border: 1px solid rgba(255, 255, 255, .86);
+      color: var(--ink);
+      box-shadow:
+        0 8px 18px -12px rgba(15, 23, 42, .2),
+        inset 0 1.5px 0 rgba(255, 255, 255, .96);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, .92);
+      border-color: rgba(43, 127, 255, .45);
+      color: var(--brand-dark);
+      transform: translateY(-2px);
+      box-shadow:
+        0 12px 24px -12px rgba(43, 127, 255, .3),
+        inset 0 1.5px 0 #fff;
+    }
+
+    /* ---------- HERO V2 — LIQUID GLASS ---------- */
+    .home-hero {
+      padding: calc(var(--nav-h) + 56px) 0 88px;
+      background: transparent;
+    }
+
+    .home-hero::before {
+      inset: -160px -10% auto -10%;
+      height: 680px;
+      background:
+        radial-gradient(48% 54% at 74% 38%, rgba(43, 127, 255, .20), transparent 68%),
+        radial-gradient(36% 40% at 90% 62%, rgba(255, 107, 0, .18), transparent 70%);
+    }
+
+    .home-hero::after {
+      opacity: .28;
+    }
+
+    .home-hero .hero-grid {
+      grid-template-columns: 1.04fr .96fr;
+      max-width: var(--maxw);
+      text-align: left;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .home-hero .hero-copy {
+      max-width: 570px;
+      margin-inline: 0;
+    }
+
+    .home-hero .hero-cta,
+    .home-hero .trust {
+      justify-content: flex-start;
+    }
+
+    .v2-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 8px 16px 8px 12px;
+      border-radius: 999px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .86), rgba(255, 255, 255, .64));
+      border: 1px solid rgba(255, 255, 255, .9);
+      box-shadow:
+        0 10px 24px -12px rgba(43, 127, 255, .32),
+        inset 0 1.5px 0 rgba(255, 255, 255, .98);
+      font-size: .79rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-bottom: 22px;
+    }
+
+    .v2-badge .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 0 rgba(18, 183, 106, .55);
+      animation: pulseDot 2.2s ease-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0% { box-shadow: 0 0 0 0 rgba(18, 183, 106, .55); }
+      70% { box-shadow: 0 0 0 8px rgba(18, 183, 106, 0); }
+      100% { box-shadow: 0 0 0 0 rgba(18, 183, 106, 0); }
+    }
+
+    .home-hero h1 {
+      font-size: clamp(2.35rem, 4.4vw, 3.7rem);
+      line-height: 1.08;
+      letter-spacing: -.038em;
+      margin-bottom: 20px;
+    }
+
+    .grad-blue {
+      background: linear-gradient(120deg, #1652B8 0%, #2B7FFF 52%, #38BDF8 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .grad-orange {
+      background: linear-gradient(120deg, #D94E00 0%, #FF6B00 52%, #FF9642 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .trust-pill-row {
+      display: inline-flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px 16px;
+      margin-top: 28px;
+      padding: 12px 18px;
+      border-radius: 20px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .82), rgba(255, 255, 255, .58));
+      border: 1px solid rgba(255, 255, 255, .86);
+      box-shadow:
+        0 10px 24px -16px rgba(15, 23, 42, .16),
+        inset 0 1.5px 0 rgba(255, 255, 255, .96);
+      font-size: .83rem;
+      color: var(--muted);
+    }
+
+    .trust-pill-row strong {
+      color: var(--ink);
+      font-weight: 700;
+    }
+
+    .trust-pill-row .stars {
+      color: #F59E0B;
+      margin-right: 4px;
+      letter-spacing: .5px;
+    }
+
+    /* ---------- HERO VISUAL STAGE (iOS 26 GLASS SHOWCASE) ---------- */
+    .hero-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 540px;
+      perspective: 1100px;
+    }
+
+    .stage-glow {
+      position: absolute;
+      width: 500px;
+      height: 500px;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at 30% 34%, rgba(43, 127, 255, .28), transparent 58%),
+        radial-gradient(circle at 72% 66%, rgba(255, 107, 0, .24), transparent 56%),
+        radial-gradient(circle at 50% 82%, rgba(123, 97, 255, .18), transparent 58%);
+      pointer-events: none;
+    }
+
+    .stage-ring {
+      position: absolute;
+      width: 430px;
+      height: 430px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, .62);
+      box-shadow: inset 0 0 36px rgba(255, 255, 255, .26);
+      pointer-events: none;
+    }
+
+    @keyframes spinSlow {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .stage-tilt {
+      position: relative;
+      width: 100%;
+      max-width: 480px;
+      min-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-style: preserve-3d;
+      transition: transform .25s var(--ease);
+    }
+
+    /* MoneyBay iPhone Showcase */
+    .mb-phone-wrap {
+      position: relative;
+      transform: translateX(-36px) rotate(-2.2deg);
+      transition: transform .55s var(--ease);
+      z-index: 2;
+    }
+
+    .stage-tilt:hover .mb-phone-wrap {
+      transform: translateX(-36px) rotate(-1deg) translateY(-5px);
+    }
+
+    .mb-phone {
+      width: 266px;
+      height: 532px;
+      border-radius: 50px;
+      background: linear-gradient(155deg, rgba(255, 255, 255, .52) 0%, rgba(15, 23, 42, .88) 18%, rgba(11, 18, 32, .94) 82%, rgba(148, 163, 184, .55) 100%);
+      padding: 9px;
+      box-shadow:
+        0 46px 94px -30px rgba(11, 18, 32, .48),
+        0 0 0 1px rgba(255, 255, 255, .42) inset,
+        0 0 0 1px rgba(15, 23, 42, .16);
+      position: relative;
+    }
+
+    .mb-phone::after {
+      content: "";
+      position: absolute;
+      top: 17px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 72px;
+      height: 18px;
+      border-radius: 999px;
+      background: #090E1A;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .1);
+      z-index: 5;
+    }
+
+    .mb-screen {
+      height: 100%;
+      border-radius: 41px;
+      background:
+        radial-gradient(90% 55% at 15% 10%, rgba(56, 189, 248, .24), transparent 60%),
+        radial-gradient(75% 55% at 90% 45%, rgba(123, 97, 255, .18), transparent 60%),
+        radial-gradient(70% 50% at 30% 92%, rgba(255, 107, 0, .12), transparent 60%),
+        linear-gradient(180deg, #EDF4FF 0%, #F5F8FF 100%);
+      overflow: hidden;
+      padding: 40px 13px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+    }
+
+    .mb-s-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 2px;
+    }
+
+    .mb-s-app {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mb-s-app img {
+      width: 24px;
+      height: 24px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px -4px rgba(43, 127, 255, .55);
+    }
+
+    .mb-s-app strong {
+      display: block;
+      font-size: .74rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .mb-s-app span {
+      display: block;
+      font-size: .5rem;
+      color: var(--muted);
+    }
+
+    .mb-s-ai-tag {
+      font-size: .5rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, .68);
+      border: 1px solid rgba(255, 255, 255, .9);
+      color: var(--brand-dark);
+      box-shadow: 0 4px 10px -6px rgba(43, 127, 255, .4);
+    }
+
+    .mb-s-card {
+      border-radius: 20px;
+      padding: 13px 14px;
+      background: linear-gradient(135deg, #2B7FFF 0%, #1B5FD6 58%, #5B61FF 100%);
+      border: 1px solid rgba(255, 255, 255, .45);
+      color: #fff;
+      position: relative;
+      overflow: hidden;
+      box-shadow:
+        0 14px 26px -14px rgba(27, 95, 214, .78),
+        inset 0 1.5px 0 rgba(255, 255, 255, .55);
+    }
+
+    .mb-s-card::after {
+      content: "";
+      position: absolute;
+      top: -30px;
+      right: -25px;
+      width: 110px;
+      height: 110px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, .36), transparent 70%);
+    }
+
+    .mb-s-card .lbl {
+      font-size: .48rem;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      opacity: .84;
+    }
+
+    .mb-s-card .num {
+      font-size: 1.2rem;
+      font-weight: 800;
+      letter-spacing: -.025em;
+      margin: 2px 0 4px;
+    }
+
+    .mb-s-card .chg {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: .5rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, .24);
+      border: 1px solid rgba(255, 255, 255, .3);
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Voice AI strip inside phone — Liquid Glass */
+    .mb-s-voice {
+      background: rgba(255, 255, 255, .78);
+      border: 1px solid rgba(255, 255, 255, .92);
+      border-radius: 16px;
+      padding: 8px 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 6px 14px -10px rgba(43, 127, 255, .3), inset 0 1px 0 #fff;
+    }
+
+    .mb-s-mic {
+      width: 24px;
+      height: 24px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, #3B8BFF, #2B7FFF);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .45);
+    }
+
+    .mb-s-mic svg {
+      width: 12px;
+      height: 12px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2.2;
+    }
+
+    .mb-s-vtxt {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .mb-s-vtxt b {
+      display: block;
+      font-size: .57rem;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mb-s-vtxt span {
+      display: block;
+      font-size: .46rem;
+      color: var(--green);
+      font-weight: 600;
+    }
+
+    .mb-s-chart-box {
+      background: rgba(255, 255, 255, .76);
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 16px;
+      padding: 9px 10px 8px;
+      box-shadow: inset 0 1px 0 #fff;
+    }
+
+    .mb-s-chart-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: .5rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .mb-s-chart-top b {
+      color: var(--brand);
+    }
+
+    .mb-screen .s-row {
+      background: rgba(255, 255, 255, .64);
+      border: 1px solid rgba(255, 255, 255, .86);
+      border-radius: 13px;
+      box-shadow: 0 4px 10px -6px rgba(15, 23, 42, .12), inset 0 1px 0 #fff;
+    }
+
+    /* QRBay Floating Scanner Card — Dark Smoked Liquid Glass */
+    .qr-float-card {
+      position: absolute;
+      right: 4px;
+      bottom: 24px;
+      width: 190px;
+      border-radius: 26px;
+      background: rgba(15, 23, 42, .68);
+      -webkit-backdrop-filter: blur(16px) saturate(170%);
+      backdrop-filter: blur(16px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, .28);
+      padding: 14px;
+      color: #fff;
+      z-index: 4;
+      box-shadow:
+        0 24px 48px -18px rgba(11, 18, 32, .48),
+        0 0 0 1px rgba(255, 107, 0, .22),
+        inset 0 1.5px 0 rgba(255, 255, 255, .36),
+        inset 0 -1px 0 rgba(255, 255, 255, .08);
+    }
+
+    .qr-fc-head {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 11px;
+    }
+
+    .qr-fc-head img {
+      width: 26px;
+      height: 26px;
+      border-radius: 8px;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, .28);
+    }
+
+    .qr-fc-head strong {
+      display: block;
+      font-size: .74rem;
+      font-weight: 700;
+      line-height: 1.2;
+    }
+
+    .qr-fc-head span {
+      display: block;
+      font-size: .54rem;
+      color: #FFAD70;
+      font-weight: 600;
+    }
+
+    .qr-scan-box {
+      position: relative;
+      height: 108px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .14), rgba(255, 255, 255, .03));
+      border: 1px solid rgba(255, 255, 255, .16);
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      margin-bottom: 10px;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .2);
+    }
+
+    .qr-corners {
+      position: absolute;
+      inset: 12px;
+      pointer-events: none;
+    }
+
+    .qr-corners::before,
+    .qr-corners::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 8px;
+    }
+
+    .qr-corners::before {
+      background:
+        linear-gradient(#FF7A1A, #FF7A1A) 0 0 / 16px 2.5px no-repeat,
+        linear-gradient(#FF7A1A, #FF7A1A) 0 0 / 2.5px 16px no-repeat,
+        linear-gradient(#FF7A1A, #FF7A1A) 100% 0 / 16px 2.5px no-repeat,
+        linear-gradient(#FF7A1A, #FF7A1A) 100% 0 / 2.5px 16px no-repeat,
+        linear-gradient(#FF7A1A, #FF7A1A) 0 100% / 16px 2.5px no-repeat,
+        linear-gradient(#FF7A1A, #FF7A1A) 0 100% / 2.5px 16px no-repeat,
+        linear-gradient(#FF7A1A, #FF7A1A) 100% 100% / 16px 2.5px no-repeat,
+        linear-gradient(#FF7A1A, #FF7A1A) 100% 100% / 2.5px 16px no-repeat;
+    }
+
+    .qr-svg {
+      width: 64px;
+      height: 64px;
+      color: rgba(255, 255, 255, .94);
+    }
+
+    .qr-laser {
+      position: absolute;
+      left: 14px;
+      right: 14px;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, #FF6B00, #FFD1AA, #FF6B00, transparent);
+      box-shadow: 0 0 14px 2px rgba(255, 107, 0, .9);
+      animation: scanLaser 2.6s ease-in-out infinite;
+    }
+
+    @keyframes scanLaser {
+      0%, 100% { top: 18px; opacity: .75; }
+      50% { top: 88px; opacity: 1; }
+    }
+
+    .qr-fc-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: .62rem;
+      color: rgba(255, 255, 255, .82);
+    }
+
+    .qr-fc-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(18, 183, 106, .24);
+      border: 1px solid rgba(74, 222, 128, .35);
+      color: #6EE7B7;
+      font-weight: 700;
+      font-size: .56rem;
+    }
+
+    /* Top-left floating AI badge — Clear Liquid Glass */
+    .hero-float-top {
+      position: absolute;
+      top: -6px;
+      left: -24px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255, 255, 255, .74);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 22px;
+      padding: 11px 15px;
+      box-shadow:
+        0 18px 36px -16px rgba(15, 23, 42, .22),
+        inset 0 1.5px 0 rgba(255, 255, 255, .98),
+        inset 0 -1px 0 rgba(255, 255, 255, .36);
+    }
+
+    .hf-ic {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, rgba(43, 127, 255, .20), rgba(56, 189, 248, .24));
+      border: 1px solid rgba(255, 255, 255, .72);
+      color: var(--brand-dark);
+      display: grid;
+      place-items: center;
+      flex: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .85);
+    }
+
+    .hf-ic svg {
+      width: 17px;
+      height: 17px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+    }
+
+    .hero-float-top .fl {
+      font-size: .66rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+
+    .hero-float-top .fv {
+      font-size: .82rem;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: -.015em;
+    }
+
+    /* Bottom-left App Store rating pill — Liquid Glass Capsule */
+    .hero-float-rate {
+      position: absolute;
+      left: -22px;
+      bottom: 6px;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      background: rgba(255, 255, 255, .74);
+      -webkit-backdrop-filter: var(--glass-blur);
+      backdrop-filter: var(--glass-blur);
+      border: 1px solid rgba(255, 255, 255, .9);
+      border-radius: 999px;
+      padding: 7px 15px 7px 8px;
+      box-shadow:
+        0 18px 34px -16px rgba(15, 23, 42, .24),
+        inset 0 1.5px 0 rgba(255, 255, 255, .98);
+    }
+
+    .rate-logos {
+      display: flex;
+      align-items: center;
+    }
+
+    .rate-logos img {
+      width: 26px;
+      height: 26px;
+      border-radius: 9px;
+      border: 2px solid rgba(255, 255, 255, .95);
+      box-shadow: 0 2px 6px rgba(11, 18, 32, .14);
+    }
+
+    .rate-logos img + img {
+      margin-left: -8px;
+    }
+
+    .hero-float-rate b {
+      display: block;
+      font-size: .74rem;
+      font-weight: 800;
+      line-height: 1.15;
+    }
+
+    .hero-float-rate span {
+      display: block;
+      font-size: .62rem;
+      color: var(--muted);
+    }
+
+    /* ---------- FLAGSHIP PRODUCT CARDS — LIQUID GLASS ---------- */
+    .prod-card {
+      padding: 32px;
+      border-radius: 32px;
+      display: flex;
+      flex-direction: column;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      position: relative;
+      overflow: hidden;
+      transition: transform .32s var(--spring), box-shadow .24s var(--ease), border-color .24s var(--ease);
+    }
+
+    .prod-card::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 220px;
+      pointer-events: none;
+      opacity: .95;
+    }
+
+    .prod-card.mb-theme::before {
+      background: radial-gradient(85% 100% at 14% 0%, rgba(43, 127, 255, .20), transparent 72%);
+    }
+
+    .prod-card.qr-theme::before {
+      background: radial-gradient(85% 100% at 14% 0%, rgba(255, 107, 0, .18), transparent 72%);
+    }
+
+    .prod-card.mb-theme:hover {
+      background: var(--glass-bg-hover);
+      border-color: rgba(255, 255, 255, .96);
+      box-shadow:
+        0 32px 66px -26px rgba(43, 127, 255, .36),
+        inset 0 1.5px 0 #fff,
+        inset 0 -1px 0 rgba(255, 255, 255, .5);
+      transform: translateY(-5px);
+    }
+
+    .prod-card.qr-theme:hover {
+      background: var(--glass-bg-hover);
+      border-color: rgba(255, 255, 255, .96);
+      box-shadow:
+        0 32px 66px -26px rgba(255, 107, 0, .34),
+        inset 0 1.5px 0 #fff,
+        inset 0 -1px 0 rgba(255, 255, 255, .5);
+      transform: translateY(-5px);
+    }
+
+    .prod-top {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .prod-logo {
+      width: 60px;
+      height: 60px;
+      border-radius: 17px;
+      margin-bottom: 0;
+      box-shadow: 0 14px 28px -10px rgba(11, 18, 32, .26);
+    }
+
+    img[src*="logo_moneybay_white"] {
+      background: rgba(255, 255, 255, .94);
+      object-fit: contain;
+      padding: 3px;
+      border: 1px solid rgba(255, 255, 255, .9);
+    }
+
+    .prod-badge {
+      font-size: .68rem;
+      font-weight: 700;
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, .82);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+    }
+
+    .prod-badge.blue {
+      color: var(--brand-dark);
+      background: rgba(43, 127, 255, .14);
+    }
+
+    .prod-badge.orange {
+      color: #B45A00;
+      background: rgba(255, 107, 0, .14);
+    }
+
+    .prod-card h3 {
+      position: relative;
+      z-index: 1;
+      font-size: 1.5rem;
+      font-weight: 800;
+      letter-spacing: -.025em;
+      margin: 0 0 8px;
+    }
+
+    .prod-card > p {
+      position: relative;
+      z-index: 1;
+      font-size: .93rem;
+      color: rgba(11, 18, 32, .68);
+      line-height: 1.7;
+      max-width: 46ch;
+    }
+
+    /* Interactive preview strip inside product cards — Frosted Glass Inset */
+    .prod-preview {
+      position: relative;
+      z-index: 1;
+      margin: 18px 0 6px;
+      padding: 14px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255, 255, 255, .88);
+      background: rgba(255, 255, 255, .64);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .96);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .prod-preview.qr-prev {
+      background: rgba(255, 248, 242, .54);
+      border-color: rgba(255, 255, 255, .84);
+    }
+
+    .pp-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: .82rem;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .pp-result {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(255, 255, 255, .82);
+      border: 1px solid rgba(255, 255, 255, .95);
+      border-radius: 12px;
+      padding: 5px 11px;
+      font-size: .76rem;
+      font-weight: 700;
+      box-shadow: 0 6px 14px -10px rgba(11, 18, 32, .25), inset 0 1px 0 #fff;
+    }
+
+    .pp-result.red b { color: var(--red); }
+    .pp-result.org { color: var(--orange-dark); }
+
+    .barcode-mini {
+      display: flex;
+      align-items: center;
+      gap: 2px;
+      height: 22px;
+      padding: 3px 6px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, .88);
+      border: 1px solid rgba(255, 107, 0, .24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .barcode-mini i {
+      display: block;
+      height: 100%;
+      background: var(--ink);
+      border-radius: 1px;
+    }
+
+    .barcode-mini::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      height: 2px;
+      background: #FF6B00;
+      box-shadow: 0 0 6px #FF6B00;
+      animation: scanMini 2s ease-in-out infinite;
+    }
+
+    @keyframes scanMini {
+      0%, 100% { top: 2px; }
+      50% { top: 18px; }
+    }
+
+    .prod-card .chip-row {
+      position: relative;
+      z-index: 1;
+      margin: 14px 0 22px;
+    }
+
+    .chip {
+      background: rgba(255, 255, 255, .56);
+      border: 1px solid rgba(255, 255, 255, .84);
+      color: var(--brand-dark);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, .9);
+    }
+
+    .chip.orange {
+      background: rgba(255, 244, 236, .62);
+      border: 1px solid rgba(255, 255, 255, .84);
+      color: #B45A00;
+    }
+
+    .prod-card .prod-actions {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: auto;
+    }
+
+    /* ---------- WEB TOOLS BENTO — LIQUID GLASS TILES ---------- */
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .tool-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      padding: 24px;
+      border-radius: 26px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      overflow: hidden;
+      transition: transform .3s var(--spring), box-shadow .22s var(--ease), border-color .22s var(--ease);
+    }
+
+    .tool-card > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .tool-card:hover {
+      transform: translateY(-4px);
+      background: var(--glass-bg-hover);
+      border-color: rgba(255, 255, 255, .95);
+      box-shadow: var(--glass-shadow-hover);
+    }
+
+    .tool-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .tool-arrow {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, .62);
+      border: 1px solid rgba(255, 255, 255, .86);
+      box-shadow: inset 0 1px 0 #fff;
+      color: var(--muted);
+      display: grid;
+      place-items: center;
+      transition: transform .32s var(--spring), background var(--trans), color var(--trans);
+    }
+
+    .tool-arrow svg {
+      width: 14px;
+      height: 14px;
+      stroke: currentColor;
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+
+    .tool-card:hover .tool-arrow {
+      background: rgba(43, 127, 255, .16);
+      border-color: rgba(43, 127, 255, .36);
+      color: var(--brand-dark);
+      transform: translate(2px, -2px) scale(1.06);
+    }
+
+    .tool-card h3 {
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: -.015em;
+    }
+
+    .tool-card p {
+      font-size: .85rem;
+      color: rgba(11, 18, 32, .66);
+      line-height: 1.62;
+    }
+
+    /* iOS 26 Tinted Glass Icon Tiles */
+    .ic {
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, .8);
+      box-shadow:
+        0 8px 18px -10px rgba(15, 23, 42, .22),
+        inset 0 1.5px 0 rgba(255, 255, 255, .85);
+    }
+
+    .ic-brand {
+      background: linear-gradient(145deg, rgba(43, 127, 255, .20), rgba(56, 189, 248, .18));
+      color: #1A5FCC;
+    }
+
+    .ic-violet {
+      background: linear-gradient(145deg, rgba(123, 97, 255, .22), rgba(167, 139, 250, .18));
+      color: #6344F5;
+    }
+
+    .ic-gold {
+      background: linear-gradient(145deg, rgba(245, 158, 11, .22), rgba(251, 191, 36, .16));
+      color: #B4690E;
+    }
+
+    .ic-green {
+      background: linear-gradient(145deg, rgba(18, 183, 106, .20), rgba(52, 211, 153, .16));
+      color: #0D8A5A;
+    }
+
+    .ic-red {
+      background: linear-gradient(145deg, rgba(240, 68, 56, .20), rgba(251, 113, 133, .16));
+      color: #D92D20;
+    }
+
+    .ic-orange {
+      background: linear-gradient(145deg, rgba(255, 107, 0, .20), rgba(251, 146, 60, .16));
+      color: #D95400;
+    }
+
+    .ic-teal {
+      background: linear-gradient(145deg, rgba(13, 148, 136, .20), rgba(45, 212, 191, .16));
+      color: #0F766E;
+    }
+
+    /* ---------- DARK LIQUID GLASS STATS BANNER ---------- */
+    .stats-v2 {
+      margin-top: 0;
+      border-radius: 32px;
+      background: linear-gradient(135deg, rgba(15, 23, 42, .88) 0%, rgba(22, 35, 62, .85) 55%, rgba(19, 25, 44, .88) 100%);
+      border: 1px solid rgba(255, 255, 255, .24);
+      padding: clamp(34px, 4.5vw, 50px) clamp(24px, 3.6vw, 44px);
+      position: relative;
+      overflow: hidden;
+      box-shadow: var(--glass-dark-shadow);
+    }
+
+    .stats-v2::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(45% 90% at 10% 0%, rgba(56, 189, 248, .34), transparent 65%),
+        radial-gradient(45% 90% at 92% 100%, rgba(255, 107, 0, .30), transparent 65%);
+      pointer-events: none;
+    }
+
+    .stats-v2 .stat {
+      position: relative;
+      z-index: 1;
+    }
+
+    .stats-v2 .stat + .stat::before {
+      background: linear-gradient(to bottom, transparent, rgba(255, 255, 255, .18), transparent);
+    }
+
+    .stats-v2 .stat b {
+      color: #fff;
+      font-size: clamp(2rem, 3.4vw, 2.85rem);
+    }
+
+    .stats-v2 .stat .u {
+      color: rgba(255, 255, 255, .66);
+    }
+
+    .stats-v2 .stat .u.star {
+      color: #FBBF24;
+    }
+
+    .stats-v2 .stat .lbl {
+      color: rgba(255, 255, 255, .74);
+    }
+
+    /* ---------- WHY SECTION — LIQUID GLASS WIDGETS ---------- */
+    .wgrid {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .widget {
+      position: relative;
+      overflow: hidden;
+      padding: 26px;
+      border-radius: 26px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--glass-shadow);
+      transition: transform .3s var(--spring), box-shadow .22s var(--ease), border-color .22s var(--ease);
+    }
+
+    .widget > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .widget:hover {
+      background: var(--glass-bg-hover);
+      border-color: rgba(255, 255, 255, .95);
+      box-shadow: var(--glass-shadow-hover);
+      transform: translateY(-4px);
+    }
+
+    .widget p {
+      color: rgba(11, 18, 32, .66);
+    }
+
+    /* ---------- FAQ — LIQUID GLASS ACCORDION ---------- */
+    .faq {
+      max-width: 800px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .faq-item {
+      border-bottom: 0;
+      border-radius: 22px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      box-shadow:
+        0 10px 24px -16px rgba(15, 23, 42, .15),
+        inset 0 1.5px 0 rgba(255, 255, 255, .96);
+      padding: 0 22px;
+      transition: background .22s var(--ease), box-shadow .22s var(--ease), border-color .22s var(--ease);
+    }
+
+    .faq-item:hover,
+    .faq-item.open {
+      background: var(--glass-bg-strong);
+      border-color: rgba(255, 255, 255, .95);
+      box-shadow:
+        0 18px 38px -20px rgba(43, 127, 255, .20),
+        inset 0 1.5px 0 #fff;
+    }
+
+    .faq-q {
+      padding: 20px 0;
+    }
+
+    .faq-q .pl {
+      background: rgba(255, 255, 255, .66);
+      border-color: rgba(255, 255, 255, .9);
+      box-shadow: 0 4px 10px -6px rgba(15, 23, 42, .2), inset 0 1px 0 #fff;
+    }
+
+    /* ---------- CTA V2 — DARK LIQUID GLASS ---------- */
+    .cta-v2 {
+      border-radius: 34px;
+      background: linear-gradient(135deg, rgba(14, 22, 40, .90) 0%, rgba(22, 36, 66, .87) 52%, rgba(28, 24, 44, .90) 100%);
+      border: 1px solid rgba(255, 255, 255, .24);
+      color: #fff;
+      grid-template-columns: 1fr auto;
+      box-shadow: var(--glass-dark-shadow);
+    }
+
+    .cta-v2::before {
+      right: -60px;
+      top: -90px;
+      width: 400px;
+      height: 400px;
+      background: radial-gradient(circle, rgba(56, 189, 248, .36), transparent 66%);
+    }
+
+    .cta-v2::after {
+      content: "";
+      position: absolute;
+      left: -80px;
+      bottom: -120px;
+      width: 360px;
+      height: 360px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 107, 0, .30), transparent 66%);
+      pointer-events: none;
+    }
+
+    .cta-v2 > * {
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-v2 h2 {
+      color: #fff;
+    }
+
+    .cta-v2 p {
+      color: rgba(255, 255, 255, .78);
+    }
+
+    .cta-apps {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .cta-app-tile {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      padding: 16px 18px;
+      border-radius: 24px;
+      background: linear-gradient(145deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .08));
+      border: 1px solid rgba(255, 255, 255, .28);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .38);
+      transition: transform .3s var(--spring), background .22s var(--ease), box-shadow .22s var(--ease);
+    }
+
+    .cta-app-tile:hover {
+      transform: translateY(-5px) scale(1.03);
+      background: rgba(255, 255, 255, .20);
+      box-shadow:
+        0 20px 36px -14px rgba(0, 0, 0, .45),
+        inset 0 1.5px 0 rgba(255, 255, 255, .55);
+    }
+
+    .cta-app-tile img {
+      width: 58px;
+      height: 58px;
+      border-radius: 15px;
+      box-shadow: 0 12px 24px -10px rgba(0, 0, 0, .5);
+    }
+
+    .cta-app-tile span {
+      font-size: .78rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    /* ---------- FOOTER — FROSTED LIQUID GLASS ---------- */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, .82);
+      background: linear-gradient(180deg, rgba(255, 255, 255, .72) 0%, rgba(244, 248, 255, .86) 100%);
+      box-shadow: inset 0 1.5px 0 rgba(255, 255, 255, .95);
+    }
+
+    .socials a {
+      background: rgba(255, 255, 255, .58);
+      border: 1px solid rgba(255, 255, 255, .86);
+      box-shadow: inset 0 1px 0 #fff;
+    }
+
+    .socials a:hover {
+      background: rgba(43, 127, 255, .14);
+      border-color: rgba(43, 127, 255, .38);
+    }
+
+    .ft-word span {
+      color: rgba(15, 23, 42, .06);
+    }
+
+    /* ---------- RESPONSIVE ---------- */
+    @media (max-width: 1060px) {
+      .home-hero .hero-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 52px;
+      }
+
+      .home-hero .hero-copy {
+        max-width: 640px;
+        margin-inline: auto;
+      }
+
+      .home-hero .hero-cta,
+      .home-hero .trust-pill-row {
+        justify-content: center;
+      }
+
+      .hero-stage {
+        min-height: 490px;
+      }
+
+      .tools-grid,
+      .wgrid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 900px) {
+      .nav-inner {
+        padding: 0 10px 0 14px;
+      }
+
+      .home-hero .hero-cta {
+        flex-direction: row;
+      }
+
+      .cta-v2 {
+        grid-template-columns: 1fr;
+      }
+
+      .cta-apps {
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 680px) {
+      .nav {
+        padding: 10px 0;
+      }
+
+      .nav-inner {
+        width: calc(100% - 28px);
+        height: 54px;
+      }
+
+      .home-hero {
+        padding: calc(var(--nav-h) + 34px) 0 56px;
+      }
+
+      .home-hero .hero-cta {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .hero-stage {
+        min-height: 440px;
+      }
+
+      .stage-tilt {
+        min-height: 430px;
+      }
+
+      .mb-phone-wrap {
+        transform: translateX(-14px) rotate(-1.5deg) scale(.86);
+      }
+
+      .qr-float-card {
+        width: 166px;
+        bottom: 14px;
+        right: 2px;
+        padding: 11px;
+      }
+
+      .qr-scan-box {
+        height: 86px;
+      }
+
+      .hero-float-top,
+      .hero-float-rate {
+        display: none;
+      }
+
+      .tools-grid,
+      .wgrid {
+        grid-template-columns: 1fr;
+      }
+
+      .prod-card {
+        padding: 24px;
+        border-radius: 26px;
+      }
+
+      .faq-item {
+        padding: 0 18px;
+      }
+    }
+  </style>
 </head>
 
 <body>
+  <div class="lg-ambient" aria-hidden="true"></div>
   <a class="skip" href="#main">Bỏ qua điều hướng</a>
 
   <header class="nav" id="nav">
     <div class="nav-inner">
       <a class="brand" href="#top" aria-label="VUTASO — về đầu trang">
+        <span class="brand-mark" aria-hidden="true">V</span>
         <span>VUTASO</span>
       </a>
 
@@ -262,42 +1916,174 @@
   <main id="main">
     <span id="top"></span>
 
+    <!-- HERO -->
     <section class="hero home-hero">
       <div class="wrap hero-grid">
         <div class="hero-copy">
-          <div class="badge" data-i18n="hero_badge"><span class="dot"></span> Ứng dụng iOS — Miễn phí</div>
-          <h1 data-i18n="hero_title">App quản lý chi tiêu MoneyBay &amp; quét mã QR QRBay</h1>
-          <p class="lead" data-i18n="hero_sub">Hai sản phẩm iOS — một hệ sinh thái. <strong>MoneyBay</strong> là app sổ thu chi, quản lý chi tiêu với AI. <strong>QRBay</strong> biến camera thành công cụ quét mã mạnh mẽ.</p>
+          <div class="v2-badge" data-i18n="hero_badge"><span class="dot"></span> Hệ sinh thái iOS &amp; Công cụ Web — Miễn phí</div>
+          <h1 data-i18n="hero_title">Quản lý chi tiêu <span class="grad-blue">MoneyBay</span> &amp; Quét mã <span class="grad-orange">QRBay</span></h1>
+          <p class="lead" data-i18n="hero_sub">Hai ứng dụng iOS tinh gọn — một hệ sinh thái thông minh. <strong>MoneyBay</strong> ghi chép thu chi bằng giọng nói &amp; AI. <strong>QRBay</strong> biến camera thành máy quét mã siêu tốc.</p>
           <div class="hero-cta">
-            <a class="btn btn-primary" href="https://vutaso.com/moneybay/" data-i18n="hero_btn_mb">Khám phá MoneyBay</a>
-            <a class="btn btn-orange" href="https://vutaso.com/qrbay/" data-i18n="hero_btn_qr">Khám phá QRBay</a>
+            <a class="btn btn-primary" href="https://vutaso.com/moneybay/">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M15.97 6.33c.67-.81 1.12-1.94 1-3.08-.96.04-2.13.64-2.82 1.45-.61.7-.115 1.85-1 2.97 1.07.08 2.16-.54 2.82-1.34"/></svg>
+              <span data-i18n="hero_btn_mb">Khám phá MoneyBay</span>
+            </a>
+            <a class="btn btn-orange" href="https://vutaso.com/qrbay/">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v3h-1M14 20h6"/></svg>
+              <span data-i18n="hero_btn_qr">Khám phá QRBay</span>
+            </a>
           </div>
-          <div class="trust">
-            <span data-i18n="hero_stat1"><strong>2</strong> sản phẩm iOS</span>
-            <span class="sep" aria-hidden="true"></span>
-            <span data-i18n="hero_stat2"><strong>4.9</strong> đánh giá</span>
+          <div class="trust-pill-row">
+            <span><span class="stars" aria-hidden="true">★★★★★</span> <span data-i18n="hero_stat2"><strong>4.9</strong> App Store</span></span>
             <span class="sep" aria-hidden="true"></span>
             <span data-i18n="hero_stat3"><strong>10K+</strong> người dùng</span>
             <span class="sep" aria-hidden="true"></span>
+            <span data-i18n="hero_stat1"><strong>iCloud</strong> Riêng tư</span>
+            <span class="sep" aria-hidden="true"></span>
             <span data-i18n="hero_stat4"><strong>Miễn phí</strong></span>
+          </div>
+        </div>
+
+        <!-- Interactive Dual-App Stage -->
+        <div class="hero-visual hero-stage" aria-hidden="true">
+          <div class="stage-glow"></div>
+          <div class="stage-ring"></div>
+
+          <div class="stage-tilt" id="heroStage">
+            <!-- Top-left floating AI notification -->
+            <div class="hero-float-top">
+              <div class="hf-ic">
+                <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
+              </div>
+              <div>
+                <div class="fl" data-i18n="hv_ai_lbl">Trợ lý AI vừa ghi</div>
+                <div class="fv" data-i18n="hv_ai_val">Cà phê sáng · -45.000₫</div>
+              </div>
+            </div>
+
+            <!-- Main iPhone: MoneyBay -->
+            <div class="mb-phone-wrap">
+              <div class="mb-phone">
+                <div class="mb-screen">
+                  <div class="mb-s-head">
+                    <div class="mb-s-app">
+                      <img src="assets/logo_moneybay_white.png" alt="">
+                      <div>
+                        <strong>MoneyBay</strong>
+                        <span data-i18n="hv_mb_sub">Sổ thu chi AI</span>
+                      </div>
+                    </div>
+                    <span class="mb-s-ai-tag">AI Ready</span>
+                  </div>
+
+                  <div class="mb-s-card">
+                    <div class="lbl" data-i18n="hv_bal_lbl">Tổng số dư</div>
+                    <div class="num">24.850.000 ₫</div>
+                    <div class="chg" data-i18n="hv_bal_chg">↑ +12,4% tháng này</div>
+                  </div>
+
+                  <div class="mb-s-voice">
+                    <div class="mb-s-mic">
+                      <svg viewBox="0 0 24 24"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/></svg>
+                    </div>
+                    <div class="mb-s-vtxt">
+                      <b data-i18n="hv_voice_q">“Ăn trưa cơm tấm 65k”</b>
+                      <span data-i18n="hv_voice_a">✓ Đã phân loại · Ăn uống</span>
+                    </div>
+                    <div class="wave"><i></i><i></i><i></i><i></i></div>
+                  </div>
+
+                  <div class="mb-s-chart-box">
+                    <div class="mb-s-chart-top">
+                      <span data-i18n="hv_chart_t">Chi tiêu tuần</span>
+                      <b>-2,4tr</b>
+                    </div>
+                    <div class="s-chart" id="phChart"></div>
+                  </div>
+
+                  <div class="s-list">
+                    <div class="s-row">
+                      <div class="ic ic-brand">☕</div>
+                      <div class="nm" data-i18n="hv_tx1">Cà phê sáng<div class="dt" data-i18n="hv_today">Hôm nay · 08:15</div></div>
+                      <div class="am dn">-45.000₫</div>
+                    </div>
+                    <div class="s-row">
+                      <div class="ic ic-green">💼</div>
+                      <div class="nm" data-i18n="hv_tx2">Thu nhập<div class="dt" data-i18n="hv_yest">Hôm qua · 17:30</div></div>
+                      <div class="am up">+18.500.000₫</div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Floating QRBay Live Scanner Card -->
+            <div class="qr-float-card">
+              <div class="qr-fc-head">
+                <img src="assets/logo_qrbay.png" alt="">
+                <div>
+                  <strong>QRBay</strong>
+                  <span data-i18n="hv_qr_sub">Quét siêu tốc</span>
+                </div>
+              </div>
+              <div class="qr-scan-box">
+                <div class="qr-corners"></div>
+                <svg class="qr-svg" viewBox="0 0 64 64" fill="currentColor">
+                  <path d="M6 6h18v18H6V6zm4 4v10h10V10H10zm3 3h4v4h-4v-4zm27-7h18v18H40V6zm4 4v10h10V10H44zm3 3h4v4h-4v-4zM6 40h18v18H6V40zm4 4v10h10V44H10zm3 3h4v4h-4v-4zM29 6h4v6h-4V6zm0 10h4v8h-4v-8zm-23 13h8v4H6v-4zm12 0h6v4h-6v-4zm10 0h8v8h-4v-4h-4v-4zm12 0h6v4h-6v-4zm10 0h8v4h-8v-4zM29 40h6v4h-6v-4zm11 0h8v4h-4v4h-4v-8zm12 0h6v8h-6v-8zM29 48h4v10h-4V48zm8 4h6v6h-6v-6zm10 0h11v6H47v-6z"/>
+                </svg>
+                <div class="qr-laser"></div>
+              </div>
+              <div class="qr-fc-foot">
+                <span data-i18n="hv_qr_fmt">13+ định dạng</span>
+                <span class="qr-fc-pill">● 0.2s</span>
+              </div>
+            </div>
+
+            <!-- Bottom-left App Store rating pill -->
+            <div class="hero-float-rate">
+              <div class="rate-logos">
+                <img src="assets/logo_moneybay_white.png" alt="">
+                <img src="assets/logo_qrbay.png" alt="">
+              </div>
+              <div>
+                <b>4.9 ★ App Store</b>
+                <span data-i18n="hv_rate_sub">10K+ người dùng</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- PRODUCTS -->
     <section class="section" id="products">
       <div class="wrap">
         <div class="head rev">
-          <div class="eyebrow" data-i18n="prod_label">Sản phẩm</div>
+          <div class="eyebrow" data-i18n="prod_label">Sản phẩm nổi bật</div>
           <h2 class="t" data-i18n="prod_title">Được thiết kế cho <span class="hl">cuộc sống</span> của bạn</h2>
+          <p class="sub" data-i18n="prod_sub">Hai ứng dụng iOS tối ưu từng thao tác, đẹp chuẩn Apple và miễn phí các tính năng cốt lõi.</p>
         </div>
 
         <div class="bento">
-          <article class="card card-lg span6 rev">
-            <img class="prod-logo" src="assets/logo_moneybay.png" alt="MoneyBay" width="48" height="48">
-            <span class="feat-flag">iOS</span>
+          <article class="prod-card mb-theme span6 rev">
+            <div class="prod-top">
+              <img class="prod-logo" src="assets/logo_moneybay_white.png" alt="MoneyBay" width="58" height="58">
+              <span class="prod-badge blue">iOS · AI Expense</span>
+            </div>
             <h3>MoneyBay</h3>
             <p data-i18n="mb_tagline">Quản lý chi tiêu cá nhân thông minh với trợ lý AI. Ghi chép bằng giọng nói, báo cáo trực quan, đồng bộ iCloud.</p>
+
+            <div class="prod-preview">
+              <div class="pp-left">
+                <div class="wave"><i></i><i></i><i></i><i></i><i></i></div>
+                <span data-i18n="mb_demo_q">“Phở bò sáng 55k”</span>
+              </div>
+              <div class="pp-result red">
+                <span data-i18n="mb_demo_cat">🍜 Ăn uống</span>
+                <b>-55.000₫</b>
+              </div>
+            </div>
+
             <div class="chip-row">
               <span class="chip" data-i18n="mb_chip1">Trợ lý AI</span>
               <span class="chip" data-i18n="mb_chip2">Giọng nói</span>
@@ -312,11 +2098,26 @@
             </div>
           </article>
 
-          <article class="card card-lg span6 rev" data-delay="80">
-            <img class="prod-logo" src="assets/logo_qrbay.png" alt="QRBay" width="48" height="48">
-            <span class="feat-flag">iOS</span>
+          <article class="prod-card qr-theme span6 rev" data-delay="90">
+            <div class="prod-top">
+              <img class="prod-logo" src="assets/logo_qrbay.png" alt="QRBay" width="58" height="58">
+              <span class="prod-badge orange">iOS · 13+ Formats</span>
+            </div>
             <h3>QRBay</h3>
             <p data-i18n="qr_tagline">Quét mọi mã QR &amp; mã vạch trong vài giây. Tra cứu giá sản phẩm, tạo QR tùy chỉnh — hỗ trợ 13+ định dạng.</p>
+
+            <div class="prod-preview qr-prev">
+              <div class="pp-left">
+                <div class="barcode-mini" aria-hidden="true">
+                  <i style="width:2px"></i><i style="width:1px"></i><i style="width:3px"></i>
+                  <i style="width:1px"></i><i style="width:2px"></i><i style="width:3px"></i>
+                  <i style="width:1px"></i><i style="width:2px"></i>
+                </div>
+                <span data-i18n="qr_demo_q">EAN-13 · QR Code</span>
+              </div>
+              <div class="pp-result org" data-i18n="qr_demo_res">✓ Tra giá tức thì</div>
+            </div>
+
             <div class="chip-row">
               <span class="chip orange" data-i18n="qr_chip1">Quét nhanh</span>
               <span class="chip orange" data-i18n="qr_chip2">Tra giá</span>
@@ -334,30 +2135,99 @@
       </div>
     </section>
 
-    <section class="section section--soft" id="stats">
+    <!-- FREE WEB TOOLS -->
+    <section class="section section--soft" id="tools">
       <div class="wrap">
-        <div class="stats rev">
-          <div class="stat rev">
-            <b>2</b>
+        <div class="head rev">
+          <div class="eyebrow" data-i18n="tools_label">Công cụ Web miễn phí</div>
+          <h2 class="t" data-i18n="tools_title">Bộ tiện ích trực tuyến <span class="hl">dùng ngay</span></h2>
+          <p class="sub" data-i18n="tools_sub">Không cần cài đặt — mở trình duyệt và sử dụng miễn phí cho công việc hàng ngày.</p>
+        </div>
+
+        <div class="tools-grid">
+          <a class="tool-card rev" href="https://vutaso.com/ai/" target="_blank" rel="noopener noreferrer">
+            <div class="tool-top">
+              <div class="ic ic-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l1.9 5.8L20 11l-6.1 2.2L12 19l-1.9-5.8L4 11l6.1-2.2L12 3z"/></svg></div>
+              <span class="tool-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+            </div>
+            <h3 data-i18n="nav_tool_ai">AI</h3>
+            <p data-i18n="tool_ai_d">Trợ lý AI trò chuyện, so sánh mô hình và xuất tài liệu nhanh chóng.</p>
+          </a>
+
+          <a class="tool-card rev" data-delay="50" href="https://vutaso.com/translate/" target="_blank" rel="noopener noreferrer">
+            <div class="tool-top">
+              <div class="ic ic-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8l6 6M4 14l6-6 2-3M2 5h12M7 2h1M22 22l-5-10-5 10M14 18h6"/></svg></div>
+              <span class="tool-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+            </div>
+            <h3 data-i18n="nav_tool_translate">AI Translate</h3>
+            <p data-i18n="tool_tr_d">Dịch văn bản, hình ảnh &amp; file PDF tự nhiên theo ngữ cảnh với AI.</p>
+          </a>
+
+          <a class="tool-card rev" data-delay="100" href="https://vutaso.com/qr/" target="_blank" rel="noopener noreferrer">
+            <div class="tool-top">
+              <div class="ic ic-orange"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v6h-6"/></svg></div>
+              <span class="tool-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+            </div>
+            <h3 data-i18n="nav_tool_qr">QR Generator</h3>
+            <p data-i18n="tool_qr_d">Tạo mã QR có logo, khung tùy chỉnh và xuất SVG/PNG sắc nét.</p>
+          </a>
+
+          <a class="tool-card rev" href="https://vutaso.com/appicon/" target="_blank" rel="noopener noreferrer">
+            <div class="tool-top">
+              <div class="ic ic-gold"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg></div>
+              <span class="tool-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+            </div>
+            <h3 data-i18n="nav_tool_appicon">App Icon Generator</h3>
+            <p data-i18n="tool_icon_d">Xuất trọn bộ kích thước App Icon chuẩn iOS, macOS &amp; Android.</p>
+          </a>
+
+          <a class="tool-card rev" data-delay="50" href="https://vutaso.com/markdown/" target="_blank" rel="noopener noreferrer">
+            <div class="tool-top">
+              <div class="ic ic-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></div>
+              <span class="tool-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+            </div>
+            <h3 data-i18n="nav_tool_markdown">Markdown Editor</h3>
+            <p data-i18n="tool_md_d">Soạn thảo Markdown trực quan song song, xem trước tức thì.</p>
+          </a>
+
+          <a class="tool-card rev" data-delay="100" href="https://vutaso.com/devtools/" target="_blank" rel="noopener noreferrer">
+            <div class="tool-top">
+              <div class="ic ic-teal"><svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+              <span class="tool-arrow" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M7 17L17 7M7 7h10v10"/></svg></span>
+            </div>
+            <h3 data-i18n="nav_tool_devtools">DevTools</h3>
+            <p data-i18n="tool_dev_d">Định dạng JSON, mã hóa Base64, JWT, Regex &amp; tiện ích cho dev.</p>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS BANNER -->
+    <section class="section" id="stats">
+      <div class="wrap">
+        <div class="stats stats-v2 rev">
+          <div class="stat">
+            <b><span class="count" data-count="2">2</span></b>
             <span class="lbl" data-i18n="stat1">Sản phẩm iOS</span>
           </div>
-          <div class="stat rev" data-delay="80">
-            <b>10K+</b>
+          <div class="stat">
+            <b><span class="count" data-count="10">10</span><span class="u">K+</span></b>
             <span class="lbl" data-i18n="stat2">Người dùng</span>
           </div>
-          <div class="stat rev" data-delay="160">
-            <b>4.9★</b>
+          <div class="stat">
+            <b><span class="count" data-count="4.9" data-dec="1">4.9</span><span class="u star">★</span></b>
             <span class="lbl" data-i18n="stat3">Đánh giá App Store</span>
           </div>
-          <div class="stat rev" data-delay="240">
-            <b>100%</b>
-            <span class="lbl" data-i18n="stat4">Miễn phí</span>
+          <div class="stat">
+            <b><span class="count" data-count="100">100</span><span class="u">%</span></b>
+            <span class="lbl" data-i18n="stat4">Miễn phí cốt lõi</span>
           </div>
         </div>
       </div>
     </section>
 
-    <section class="section" id="why">
+    <!-- WHY VUTASO -->
+    <section class="section section--soft" id="why">
       <div class="wrap">
         <div class="head rev">
           <div class="eyebrow" data-i18n="why_label">Tại sao chọn VUTASO</div>
@@ -380,17 +2250,17 @@
             <h3 data-i18n="why3_t">Made in Việt Nam</h3>
             <p data-i18n="why3_d">Thiết kế riêng cho người Việt — hỗ trợ tiếng Việt, lịch Âm, đồng VND &amp; nhiều hơn.</p>
           </article>
-          <article class="widget rev" data-delay="180">
+          <article class="widget rev">
             <div class="ic ic-violet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7-3-3z" /><path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z" /></svg></div>
             <h3 data-i18n="why4_t">Thiết kế tinh tế</h3>
             <p data-i18n="why4_d">UI hiện đại theo phong cách Apple. Trải nghiệm mượt trên iPhone &amp; iPad.</p>
           </article>
-          <article class="widget rev">
+          <article class="widget rev" data-delay="60">
             <div class="ic ic-red"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78L12 21.23l8.84-8.84a5.5 5.5 0 0 0 0-7.78z" /></svg></div>
             <h3 data-i18n="why5_t">Miễn phí</h3>
             <p data-i18n="why5_d">Toàn bộ tính năng cốt lõi hoàn toàn miễn phí.</p>
           </article>
-          <article class="widget rev" data-delay="60">
+          <article class="widget rev" data-delay="120">
             <div class="ic ic-brand"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 4v6h-6M1 20v-6h6" /><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15" /></svg></div>
             <h3 data-i18n="why6_t">Cập nhật liên tục</h3>
             <p data-i18n="why6_d">Tính năng mới được bổ sung thường xuyên dựa trên phản hồi cộng đồng.</p>
@@ -399,7 +2269,8 @@
       </div>
     </section>
 
-    <section class="section section--soft" id="faq">
+    <!-- FAQ -->
+    <section class="section" id="faq">
       <div class="wrap">
         <div class="head rev">
           <div class="eyebrow" data-i18n="faq_label">Hỏi đáp</div>
@@ -446,9 +2317,10 @@
       </div>
     </section>
 
-    <section class="section" id="download">
+    <!-- DOWNLOAD CTA -->
+    <section class="section" id="download" style="padding-top: 12px;">
       <div class="wrap">
-        <div class="cta rev">
+        <div class="cta cta-v2 rev">
           <div>
             <h2 data-i18n="cta_title">Bắt đầu ngay hôm nay</h2>
             <p data-i18n="cta_sub">Tải miễn phí và trải nghiệm ứng dụng iOS tốt nhất cho cuộc sống hiện đại.</p>
@@ -456,6 +2328,16 @@
               <a class="btn btn-primary" href="https://apps.apple.com/vn/app/moneybay-s%E1%BB%95-thu-chi/id6737480496?l=vi" target="_blank" rel="noopener noreferrer" data-i18n="cta_mb">Tải MoneyBay</a>
               <a class="btn btn-orange" href="https://apps.apple.com/vn/app/qrbay/id6499323043?l=vi" target="_blank" rel="noopener noreferrer" data-i18n="cta_qr">Tải QRBay</a>
             </div>
+          </div>
+          <div class="cta-apps">
+            <a class="cta-app-tile" href="https://apps.apple.com/vn/app/moneybay-s%E1%BB%95-thu-chi/id6737480496?l=vi" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logo_moneybay_white.png" alt="MoneyBay" width="56" height="56">
+              <span>MoneyBay</span>
+            </a>
+            <a class="cta-app-tile" href="https://apps.apple.com/vn/app/qrbay/id6499323043?l=vi" target="_blank" rel="noopener noreferrer">
+              <img src="assets/logo_qrbay.png" alt="QRBay" width="56" height="56">
+              <span>QRBay</span>
+            </a>
           </div>
         </div>
       </div>
@@ -466,7 +2348,10 @@
     <div class="wrap">
       <div class="ft-grid">
         <div class="ft-brand">
-          <a class="brand" href="#top"><span>VUTASO</span></a>
+          <a class="brand" href="#top">
+            <span class="brand-mark" aria-hidden="true">V</span>
+            <span>VUTASO</span>
+          </a>
           <p class="ft-tag" data-i18n="ft_desc">Phát triển ứng dụng di động giúp người dùng quản lý cuộc sống hàng ngày thông minh và hiệu quả.</p>
           <div class="socials">
             <a href="https://www.facebook.com/moneybayapp" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
@@ -524,6 +2409,41 @@
 
   <script src="assets/bay/bay-landing.js" defer></script>
   <script>
+    /* Subtle 3D tilt on Hero Stage (desktop only, rAF-throttled) */
+    (function () {
+      var stage = document.getElementById('heroStage');
+      if (!stage || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var parent = stage.parentElement;
+      var rect = null;
+      var rafId = 0;
+      var lastX = 0;
+      var lastY = 0;
+
+      parent.addEventListener('mouseenter', function () {
+        if (window.innerWidth < 1060) return;
+        rect = parent.getBoundingClientRect();
+      });
+
+      parent.addEventListener('mousemove', function (e) {
+        if (window.innerWidth < 1060) return;
+        if (!rect) rect = parent.getBoundingClientRect();
+        lastX = (e.clientX - rect.left) / rect.width - 0.5;
+        lastY = (e.clientY - rect.top) / rect.height - 0.5;
+        if (!rafId) {
+          rafId = requestAnimationFrame(function () {
+            rafId = 0;
+            stage.style.transform = 'rotateY(' + (lastX * 6).toFixed(2) + 'deg) rotateX(' + (-lastY * 5).toFixed(2) + 'deg)';
+          });
+        }
+      }, { passive: true });
+
+      parent.addEventListener('mouseleave', function () {
+        rect = null;
+        if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+        stage.style.transform = '';
+      });
+    })();
+
     /* Tools dropdown */
     (function () {
       var dd = document.getElementById('nav-utils');
@@ -563,26 +2483,53 @@
         nav_tool_markdown: 'Markdown Editor',
         nav_tool_devtools: 'DevTools',
         nav_download: 'Tải App',
-        hero_badge: '<span class="dot"></span> Ứng dụng iOS — Miễn phí',
-        hero_title: 'App quản lý chi tiêu MoneyBay &amp; quét mã QR QRBay',
-        hero_sub: 'Hai sản phẩm iOS — một hệ sinh thái. <strong>MoneyBay</strong> là app sổ thu chi, quản lý chi tiêu với AI. <strong>QRBay</strong> biến camera thành công cụ quét mã mạnh mẽ.',
+        hero_badge: '<span class="dot"></span> Hệ sinh thái iOS &amp; Công cụ Web — Miễn phí',
+        hero_title: 'Quản lý chi tiêu <span class="grad-blue">MoneyBay</span> &amp; Quét mã <span class="grad-orange">QRBay</span>',
+        hero_sub: 'Hai ứng dụng iOS tinh gọn — một hệ sinh thái thông minh. <strong>MoneyBay</strong> ghi chép thu chi bằng giọng nói &amp; AI. <strong>QRBay</strong> biến camera thành máy quét mã siêu tốc.',
         hero_btn_mb: 'Khám phá MoneyBay',
         hero_btn_qr: 'Khám phá QRBay',
-        hero_stat1: '<strong>2</strong> sản phẩm iOS',
-        hero_stat2: '<strong>4.9</strong> đánh giá',
+        hero_stat1: '<strong>iCloud</strong> Riêng tư',
+        hero_stat2: '<strong>4.9</strong> App Store',
         hero_stat3: '<strong>10K+</strong> người dùng',
         hero_stat4: '<strong>Miễn phí</strong>',
-        prod_label: 'Sản phẩm',
+        hv_ai_lbl: 'Trợ lý AI vừa ghi',
+        hv_ai_val: 'Cà phê sáng · -45.000₫',
+        hv_mb_sub: 'Sổ thu chi AI',
+        hv_bal_lbl: 'Tổng số dư',
+        hv_bal_chg: '↑ +12,4% tháng này',
+        hv_voice_q: '“Ăn trưa cơm tấm 65k”',
+        hv_voice_a: '✓ Đã phân loại · Ăn uống',
+        hv_chart_t: 'Chi tiêu tuần',
+        hv_tx1: 'Cà phê sáng<div class="dt">Hôm nay · 08:15</div>',
+        hv_tx2: 'Thu nhập<div class="dt">Hôm qua · 17:30</div>',
+        hv_qr_sub: 'Quét siêu tốc',
+        hv_qr_fmt: '13+ định dạng',
+        hv_rate_sub: '10K+ người dùng',
+        prod_label: 'Sản phẩm nổi bật',
         prod_title: 'Được thiết kế cho <span class="hl">cuộc sống</span> của bạn',
+        prod_sub: 'Hai ứng dụng iOS tối ưu từng thao tác, đẹp chuẩn Apple và miễn phí các tính năng cốt lõi.',
         mb_tagline: 'Quản lý chi tiêu cá nhân thông minh với trợ lý AI. Ghi chép bằng giọng nói, báo cáo trực quan, đồng bộ iCloud.',
+        mb_demo_q: '“Phở bò sáng 55k”',
+        mb_demo_cat: '🍜 Ăn uống',
         mb_chip1: 'Trợ lý AI', mb_chip2: 'Giọng nói', mb_chip3: 'Biểu đồ',
         mb_chip4: 'Quét hóa đơn', mb_chip6: 'Sổ Nợ',
         mb_dl: 'Tải MoneyBay', prod_more: 'Tìm hiểu thêm →',
         qr_tagline: 'Quét mọi mã QR & mã vạch trong vài giây. Tra cứu giá sản phẩm, tạo QR tùy chỉnh — hỗ trợ 13+ định dạng.',
+        qr_demo_q: 'EAN-13 · QR Code',
+        qr_demo_res: '✓ Tra giá tức thì',
         qr_chip1: 'Quét nhanh', qr_chip2: 'Tra giá', qr_chip3: 'Tạo QR',
         qr_chip4: 'Quét hàng loạt', qr_chip5: 'Lịch sử', qr_chip6: 'Xuất & Chia sẻ',
         qr_dl: 'Tải QRBay',
-        stat1: 'Sản phẩm iOS', stat2: 'Người dùng', stat3: 'Đánh giá App Store', stat4: 'Miễn phí',
+        tools_label: 'Công cụ Web miễn phí',
+        tools_title: 'Bộ tiện ích trực tuyến <span class="hl">dùng ngay</span>',
+        tools_sub: 'Không cần cài đặt — mở trình duyệt và sử dụng miễn phí cho công việc hàng ngày.',
+        tool_ai_d: 'Trợ lý AI trò chuyện, so sánh mô hình và xuất tài liệu nhanh chóng.',
+        tool_tr_d: 'Dịch văn bản, hình ảnh & file PDF tự nhiên theo ngữ cảnh với AI.',
+        tool_qr_d: 'Tạo mã QR có logo, khung tùy chỉnh và xuất SVG/PNG sắc nét.',
+        tool_icon_d: 'Xuất trọn bộ kích thước App Icon chuẩn iOS, macOS & Android.',
+        tool_md_d: 'Soạn thảo Markdown trực quan song song, xem trước tức thì.',
+        tool_dev_d: 'Định dạng JSON, mã hóa Base64, JWT, Regex & tiện ích cho dev.',
+        stat1: 'Sản phẩm iOS', stat2: 'Người dùng', stat3: 'Đánh giá App Store', stat4: 'Miễn phí cốt lõi',
         why_label: 'Tại sao chọn VUTASO',
         why_title: 'Được xây dựng với <span class="hl-orange">tâm huyết</span>',
         why1_t: 'An toàn & Bảo mật', why1_d: 'Dữ liệu lưu trên thiết bị & iCloud cá nhân. Không thu thập thông tin người dùng.',
@@ -624,26 +2571,53 @@
         nav_tool_markdown: 'Markdown Editor',
         nav_tool_devtools: 'DevTools',
         nav_download: 'Download',
-        hero_badge: '<span class="dot"></span> iOS Apps — Free',
-        hero_title: 'MoneyBay expense tracker &amp; QRBay QR scanner apps',
-        hero_sub: 'Two iOS products — one ecosystem. <strong>MoneyBay</strong> is an AI-powered expense tracker &amp; money manager. <strong>QRBay</strong> turns your camera into a powerful code scanner.',
+        hero_badge: '<span class="dot"></span> iOS Ecosystem &amp; Web Tools — Free',
+        hero_title: 'Smart spending <span class="grad-blue">MoneyBay</span> &amp; <span class="grad-orange">QRBay</span> Scanner',
+        hero_sub: 'Two crafted iOS apps — one smart ecosystem. <strong>MoneyBay</strong> tracks expenses with voice &amp; AI. <strong>QRBay</strong> turns your camera into an instant scanner.',
         hero_btn_mb: 'Explore MoneyBay',
         hero_btn_qr: 'Explore QRBay',
-        hero_stat1: '<strong>2</strong> iOS Products',
-        hero_stat2: '<strong>4.9</strong> Rating',
+        hero_stat1: '<strong>iCloud</strong> Private',
+        hero_stat2: '<strong>4.9</strong> App Store',
         hero_stat3: '<strong>10K+</strong> Users',
         hero_stat4: '<strong>Free</strong>',
-        prod_label: 'Products',
+        hv_ai_lbl: 'AI just logged',
+        hv_ai_val: 'Morning coffee · -$3.50',
+        hv_mb_sub: 'AI Expense Tracker',
+        hv_bal_lbl: 'Total Balance',
+        hv_bal_chg: '↑ +12.4% this month',
+        hv_voice_q: '“Lunch pho noodle $5”',
+        hv_voice_a: '✓ Categorized · Food',
+        hv_chart_t: 'Weekly spend',
+        hv_tx1: 'Morning coffee<div class="dt">Today · 08:15</div>',
+        hv_tx2: 'Salary<div class="dt">Yesterday · 17:30</div>',
+        hv_qr_sub: 'Instant scan',
+        hv_qr_fmt: '13+ formats',
+        hv_rate_sub: '10K+ active users',
+        prod_label: 'Featured Products',
         prod_title: 'Designed for <span class="hl">your life</span>',
+        prod_sub: 'Two iOS apps crafted for speed, Apple-native clarity, and free core features.',
         mb_tagline: 'Smart personal expense manager with AI assistant. Voice input, visual reports, iCloud sync.',
+        mb_demo_q: '“Lunch noodle $5”',
+        mb_demo_cat: '🍜 Food',
         mb_chip1: 'AI Assistant', mb_chip2: 'Voice', mb_chip3: 'Charts',
         mb_chip4: 'Receipt Scan', mb_chip6: 'Debt Book',
         mb_dl: 'Get MoneyBay', prod_more: 'Learn more →',
         qr_tagline: 'Scan any QR & barcode in seconds. Look up product prices, create custom QR codes — 13+ formats supported.',
+        qr_demo_q: 'EAN-13 · QR Code',
+        qr_demo_res: '✓ Instant price lookup',
         qr_chip1: 'Fast Scan', qr_chip2: 'Price Lookup', qr_chip3: 'Create QR',
         qr_chip4: 'Batch Scan', qr_chip5: 'History', qr_chip6: 'Export & Share',
         qr_dl: 'Get QRBay',
-        stat1: 'iOS Products', stat2: 'Users', stat3: 'App Store Rating', stat4: 'Free',
+        tools_label: 'Free Web Tools',
+        tools_title: 'Online utilities <span class="hl">ready now</span>',
+        tools_sub: 'No installation required — open in your browser and get things done for free.',
+        tool_ai_d: 'AI assistant for chat, model comparison, and instant document export.',
+        tool_tr_d: 'Context-aware AI translation for text, images, and PDF documents.',
+        tool_qr_d: 'Create custom QR codes with logos, frames, and crisp SVG/PNG export.',
+        tool_icon_d: 'Generate complete App Icon sets for iOS, macOS & Android in seconds.',
+        tool_md_d: 'Clean side-by-side Markdown editor with live instant preview.',
+        tool_dev_d: 'JSON formatter, Base64, JWT, Regex & everyday developer utilities.',
+        stat1: 'iOS Products', stat2: 'Users', stat3: 'App Store Rating', stat4: 'Free Core',
         why_label: 'Why VUTASO',
         why_title: 'Built with <span class="hl-orange">passion</span>',
         why1_t: 'Safe & Secure', why1_d: 'Data stored on your device & personal iCloud. No user data collection.',

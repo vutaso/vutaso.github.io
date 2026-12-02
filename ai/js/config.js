@@ -12,6 +12,8 @@ window.APP_CONFIG = {
     { id: 'claude-opus-5', label: 'Claude Opus 5', provider: 'anthropic', webSearch: true, imageGen: false, thinking: true, thinkingRequired: true },
     { id: 'deepseek-v4-flash', label: 'DeepSeek V4 Flash', provider: 'deepseek', webSearch: false, imageGen: false, thinking: true, vision: true },
     { id: 'nvidia-deepseek-v4.1-flash', apiModel: 'deepseek-ai/deepseek-v4.1-flash', label: 'DeepSeek V4.1 Flash (NVIDIA)', provider: 'nvidia', webSearch: false, imageGen: false, thinking: true, vision: true },
+    { id: 'nvidia-glm-5-3-flash', apiModel: 'z-ai/glm-5.3-flash', label: 'GLM 5.3 Flash (NVIDIA)', provider: 'nvidia', webSearch: false, imageGen: false, thinking: true, vision: true },
+    { id: 'nvidia-mistral-large-4-1t-a52b', apiModel: 'mistralai/mistral-large-4-1t-a52b', label: 'Mistral Large 4 1T A52B (NVIDIA)', provider: 'nvidia', webSearch: false, imageGen: false, thinking: true, vision: true, maxOutputTokens: 4096 },
     { id: 'openrouter-glm-flash-latest', apiModel: '~z-ai/glm-flash-latest', label: 'GLM Flash Latest (OpenRouter)', provider: 'openrouter', webSearch: true, webSearchPlugin: true, imageGen: false, thinking: true, thinkingRequired: true, vision: true, maxOutputTokens: 131072 },
     { id: 'openrouter-glm-latest', apiModel: '~z-ai/glm-latest', label: 'GLM Latest (OpenRouter)', provider: 'openrouter', webSearch: true, webSearchPlugin: true, imageGen: false, thinking: true, thinkingRequired: true, vision: true, maxOutputTokens: 131072 },
     { id: 'openrouter-glm-5-3-flashx', apiModel: 'z-ai/glm-5.3-flashx', label: 'GLM 5.3 FlashX (OpenRouter)', provider: 'openrouter', webSearch: true, webSearchPlugin: true, imageGen: false, thinking: true, thinkingRequired: true, vision: true, maxOutputTokens: 131072 },
@@ -51,6 +53,8 @@ window.APP_CONFIG = {
     'claude-opus-5': { input: 5.00, output: 25.00 },
     'deepseek-v4-flash': { input: 0.14, output: 0.28 },
     'nvidia-deepseek-v4.1-flash': { input: 0, output: 0 },
+    'nvidia-glm-5-3-flash': { input: 0, output: 0 },
+    'nvidia-mistral-large-4-1t-a52b': { input: 0, output: 0 },
     'openrouter-glm-flash-latest': { input: 0.075, output: 0.25 },
     'openrouter-glm-latest': { input: 0.56, output: 2.50 },
     'openrouter-glm-5-3-flashx': { input: 0.37, output: 1.25 },
@@ -165,7 +169,9 @@ window.APP_CONFIG = {
     'openrouter-free-north-mini-code': ['low', 'medium', 'high'],
     'openrouter-free-dots-3-note-preview': ['low', 'medium', 'high'],
     'openrouter-free-space-bunny-alpha': ['low', 'medium', 'high', 'xhigh', 'max'],
-    'nvidia-deepseek-v4.1-flash': ['high', 'max']
+    'nvidia-deepseek-v4.1-flash': ['high', 'max'],
+    'nvidia-glm-5-3-flash': ['high', 'max'],
+    'nvidia-mistral-large-4-1t-a52b': ['high', 'max']
   },
 
   ANTHROPIC_HAIKU_THINKING_BUDGET: 16384,
@@ -270,6 +276,8 @@ window.APP_CONFIG = {
   getDefaultEffortForModel(modelId) {
     if (modelId === 'openrouter-gemini-flash-latest') return 'medium';
     if (modelId === 'nvidia-deepseek-v4.1-flash' || modelId === 'openrouter-deepseek-flash-latest' || modelId === 'openrouter-mimo-v2-6-flash' || modelId === 'openrouter-mimo-v2-6-pro') return 'high';
+    if (modelId === 'nvidia-glm-5-3-flash') return 'max';
+    if (modelId === 'nvidia-mistral-large-4-1t-a52b') return 'high';
     if (modelId === 'gpt-6-luna' || modelId === 'gpt-6-sol' || modelId === 'openrouter-gpt-luna-latest' || modelId === 'openrouter-gpt-sol-latest') return 'medium';
     if (modelId === 'openrouter-glm-flash-latest' || modelId === 'openrouter-glm-latest' || modelId === 'openrouter-glm-5-3-flashx') return 'max';
     if (modelId === 'openrouter-claude-haiku-latest' || modelId === 'openrouter-claude-sonnet-latest' || modelId === 'openrouter-claude-opus-latest' || modelId === 'openrouter-kimi-latest') return 'high';
@@ -479,6 +487,14 @@ window.APP_CONFIG = {
     }
     if (provider === 'nvidia') {
       if (/Proxy not configured|Model not allowed|Method not allowed/i.test(msg)) {
+        if (this.isLocalHttpHost()) {
+          if (/Model not allowed/i.test(msg)) {
+            if (window.I18n) return window.I18n.t('nvidiaModelNotAllowedLocal');
+            return 'Model rejected by local NVIDIA proxy. Restart: cd ai && npm start (updates /nvidia allowlist), then reload.';
+          }
+          if (window.I18n) return window.I18n.t('nvidiaLocalProxyHint');
+          return 'Could not reach NVIDIA proxy. Run: cd ai && npm start — then open http://127.0.0.1:5500/';
+        }
         if (window.I18n) return window.I18n.t('nvidiaWorkerOutdated');
         return 'NVIDIA proxy on Cloudflare is outdated (missing /nvidia). Run: cd ai/worker && npx wrangler login && npm run deploy';
       }
@@ -842,13 +858,14 @@ window.APP_CONFIG = {
       return [...new Set(list.filter(Boolean))];
     }
     if (this.isLocalHttpHost()) {
-      // Same-origin first (ai/dev-server.mjs serves /nvidia)
+      // Same-origin first (ai/dev-server.mjs serves /nvidia); no Cloudflare (mixed signals / stale worker).
       list.push(location.origin.replace(/\/$/, '') + '/nvidia');
       if (this.NVIDIA_LOCAL_PROXY_ENDPOINT) list.push(this.NVIDIA_LOCAL_PROXY_ENDPOINT);
       list.push('http://127.0.0.1:8787/nvidia');
       list.push('http://127.0.0.1:8788/nvidia');
       list.push('http://localhost:8787/nvidia');
       list.push('http://localhost:8788/nvidia');
+      return [...new Set(list.filter(Boolean))];
     }
     if (this.NVIDIA_PROXY_ENDPOINT) list.push(this.NVIDIA_PROXY_ENDPOINT);
     const shareBase = String(this.SHARE_ENDPOINT || '').replace(/\/share\/?$/, '');
@@ -900,9 +917,9 @@ window.APP_CONFIG = {
         return url;
       }
     }
-    const fallback = this.NVIDIA_PROXY_ENDPOINT
-      || candidates[0]
-      || this.NVIDIA_ENDPOINT;
+    const fallback = this.isLocalHttpHost()
+      ? (candidates[0] || location.origin.replace(/\/$/, '') + '/nvidia')
+      : (this.NVIDIA_PROXY_ENDPOINT || candidates[0] || this.NVIDIA_ENDPOINT);
     this._nvidiaEndpointCache = fallback;
     this._nvidiaEndpointCacheAt = now;
     this._nvidiaProxyHealthy = false;
