@@ -246,7 +246,7 @@
   margin-top: 8px;
   padding: 0;
   background: none;
-  font-size: 11px;
+  font-size: 12px;
   line-height: 1.35;
   user-select: none;
 }
@@ -270,27 +270,10 @@
 .message-model-label[data-provider="anthropic"] { --model-accent: #d97757; }
 .message-model-label[data-provider="google"] { --model-accent: #4285f4; }
 .message-model-label[data-provider="deepseek"] { --model-accent: #4d6bfe; }
-.message-model-label[data-provider="nvidia"] { --model-accent: #76b900; }
 .message-model-label[data-provider="kimi"] { --model-accent: #6366f1; }
 .message-model-label[data-provider="byteplus"] { --model-accent: #8b5cf6; }
 .message-model-label[data-provider="openrouter"] { --model-accent: #a78bfa; }
 .message-model-label[data-provider="openrouter-free"] { --model-accent: #4ade80; }
-
-@media (min-width: 769px) {
-  .message-model-label {
-    margin-top: 3px;
-    padding: 0;
-    font-size: 5px;
-    line-height: 1.2;
-  }
-
-  .message-model-label .message-model-kicker,
-  .message-model-label .message-model-name {
-    font-size: 5px;
-    font-weight: 500;
-    line-height: 1.2;
-  }
-}
 
 .message.streaming .message-model-label {
   opacity: 0.85;

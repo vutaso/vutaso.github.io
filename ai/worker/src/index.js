@@ -1,11 +1,5 @@
 const DEEPSEEK_API = 'https://api.deepseek.com/v1/chat/completions';
-const NVIDIA_API = 'https://integrate.api.nvidia.com/v1/chat/completions';
 const ALLOWED_DEEPSEEK_MODELS = new Set(['deepseek-v4-flash', 'deepseek-v4-pro']);
-const ALLOWED_NVIDIA_MODELS = new Set([
-  'deepseek-ai/deepseek-v4.1-flash',
-  'z-ai/glm-5.3-flash',
-  'mistralai/mistral-large-4-1t-a52b'
-]);
 const DEFAULT_ORIGINS = [
   'https://vutaso.com',
   'https://www.vutaso.com',
@@ -45,31 +39,6 @@ const corsHeaders = (requestOrigin, env) => {
   return headers;
 };
 
-// Permissive CORS for client-provided API keys (any origin, including null / Cursor preview).
-const nvidiaCorsHeaders = (requestOrigin) => ({
-  'Access-Control-Allow-Origin': requestOrigin || '*',
-  'Access-Control-Allow-Methods': 'POST, OPTIONS',
-  'Access-Control-Allow-Headers': 'Content-Type, Authorization, ark-beta-mcp',
-  'Access-Control-Max-Age': '86400'
-});
-
-const nvidiaJsonError = (message, status, requestOrigin) => new Response(JSON.stringify({ error: { message } }), {
-  status,
-  headers: {
-    'Content-Type': 'application/json',
-    ...nvidiaCorsHeaders(requestOrigin)
-  }
-});
-
-const nvidiaStreamResponse = (upstream, requestOrigin) => new Response(upstream.body, {
-  status: upstream.status,
-  headers: new Headers({
-    'Content-Type': upstream.headers.get('Content-Type') || 'text/event-stream',
-    'Cache-Control': 'no-cache',
-    ...nvidiaCorsHeaders(requestOrigin)
-  })
-});
-
 const jsonError = (message, status, requestOrigin, env) => new Response(JSON.stringify({ error: { message } }), {
   status,
   headers: {
@@ -81,14 +50,6 @@ const jsonError = (message, status, requestOrigin, env) => new Response(JSON.str
 const validateDeepseekBody = (body) => {
   if (!body || typeof body !== 'object') return 'Invalid request body';
   if (!ALLOWED_DEEPSEEK_MODELS.has(body.model)) return 'Model not allowed';
-  if (!Array.isArray(body.messages) || !body.messages.length) return 'messages is required';
-  if (body.stream !== true) return 'stream must be true';
-  return null;
-};
-
-const validateNvidiaBody = (body) => {
-  if (!body || typeof body !== 'object') return 'Invalid request body';
-  if (!ALLOWED_NVIDIA_MODELS.has(body.model)) return 'Model not allowed';
   if (!Array.isArray(body.messages) || !body.messages.length) return 'messages is required';
   if (body.stream !== true) return 'stream must be true';
   return null;
@@ -331,36 +292,6 @@ const handleShareGet = async (request, env, origin, id) => {
   return shareJson(snapshot, 200, origin);
 };
 
-const handleNvidia = async (request, origin) => {
-  const auth = request.headers.get('Authorization');
-  if (!auth || !auth.startsWith('Bearer ')) {
-    return nvidiaJsonError('Missing Authorization header', 401, origin);
-  }
-
-  let body;
-  try {
-    body = await request.json();
-  } catch {
-    return nvidiaJsonError('Invalid JSON', 400, origin);
-  }
-
-  const validationError = validateNvidiaBody(body);
-  if (validationError) {
-    return nvidiaJsonError(validationError, 400, origin);
-  }
-
-  const upstream = await fetch(NVIDIA_API, {
-    method: 'POST',
-    headers: {
-      'Content-Type': 'application/json',
-      Authorization: auth
-    },
-    body: JSON.stringify(body)
-  });
-
-  return nvidiaStreamResponse(upstream, origin);
-};
-
 const handleDeepseek = async (request, env, origin) => {
   const apiKey = env.DEEPSEEK_API_KEY;
   if (!apiKey) {
@@ -396,27 +327,6 @@ export default {
     const origin = request.headers.get('Origin') || '';
     const url = new URL(request.url);
     const { pathname } = url;
-
-    // NVIDIA proxy (permissive CORS — client supplies nvapi-… key)
-    if (pathname.endsWith('/nvidia')) {
-      if (request.method === 'OPTIONS') {
-        return new Response(null, { status: 204, headers: nvidiaCorsHeaders(origin) });
-      }
-      if (request.method === 'GET') {
-        return new Response(JSON.stringify({ ok: true, route: 'nvidia', v: 2 }), {
-          status: 200,
-          headers: {
-            'Content-Type': 'application/json',
-            'Cache-Control': 'no-store',
-            ...nvidiaCorsHeaders(origin)
-          }
-        });
-      }
-      if (request.method !== 'POST') {
-        return nvidiaJsonError('Method not allowed', 405, origin);
-      }
-      return handleNvidia(request, origin);
-    }
 
     // /share and /share/:id
     const shareMatch = pathname.match(/\/share(?:\/([a-zA-Z0-9_-]{8,32}))?\/?$/);

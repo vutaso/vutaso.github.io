@@ -5,7 +5,6 @@
 :root[data-theme="claude"],
 :root[data-theme="claude-dark"] {
   --sidebar-width: 260px;
-  --claude-mark: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='black' d='M12 1.2 13.05 8.1 18.7 4.2 15.4 9.7 22.6 12 15.4 14.3 18.7 19.8 13.05 15.9 12 22.8 10.95 15.9 5.3 19.8 8.6 14.3 1.4 12 8.6 9.7 5.3 4.2 10.95 8.1Z'/%3E%3C/svg%3E");
   font-family: "Anthropic Sans", "AnthropicSans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif;
   color-scheme: light;
 }
@@ -46,26 +45,15 @@
   border-top: 0.5px solid var(--border);
 }
 
-/* Spark mark — sidebar only. The empty state stays text, like claude.ai. */
-:root[data-theme="claude"] .sidebar-brand .brand-avatar,
-:root[data-theme="claude-dark"] .sidebar-brand .brand-avatar {
-  width: 22px;
-  height: 22px;
-  border-radius: 0;
-  background: transparent;
-  box-shadow: none;
-  color: transparent;
-  font-size: 0;
+/* Wordmark — sidebar only. The empty state stays text, like claude.ai. */
+:root[data-theme="claude"] .sidebar-brand-text,
+:root[data-theme="claude-dark"] .sidebar-brand-text {
+  color: var(--text);
 }
 
-:root[data-theme="claude"] .sidebar-brand .brand-avatar::before,
-:root[data-theme="claude-dark"] .sidebar-brand .brand-avatar::before {
-  content: "";
-  width: 18px;
-  height: 18px;
-  background: var(--claude-coral);
-  -webkit-mask: var(--claude-mark) center / contain no-repeat;
-  mask: var(--claude-mark) center / contain no-repeat;
+:root[data-theme="claude"] .sidebar-brand-accent,
+:root[data-theme="claude-dark"] .sidebar-brand-accent {
+  color: var(--claude-coral);
 }
 
 :root[data-theme="claude"] .messages-empty .brand-avatar-lg,
